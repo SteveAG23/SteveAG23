@@ -1,0 +1,20 @@
+{
+  "name": "api",
+  "operations": {
+    "http_request": {
+      "required_args": {
+        "method": {"type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]},
+        "url": {"type": "string"},
+        "headers": {"type": "object"},
+        "body": {"type": "object"}
+      },
+      "approved_domains": [
+        "api.github.com",
+        "registry.npmjs.org",
+        "pypi.org"
+      ],
+      "preconditions": ["domain must be in approved_domains list"],
+      "requires_approval": false
+    }
+  }
+}

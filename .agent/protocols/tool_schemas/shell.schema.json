@@ -1,0 +1,26 @@
+{
+  "name": "shell",
+  "operations": {
+    "run_command": {
+      "required_args": {
+        "command": {"type": "string"}
+      },
+      "blocked_patterns": [
+        "rm -rf /",
+        "sudo rm",
+        "chmod 777",
+        "> /dev/sda",
+        "dd if=/dev/zero"
+      ],
+      "requires_approval": false
+    },
+    "install_package": {
+      "required_args": {
+        "package": {"type": "string"},
+        "manager": {"type": "string", "enum": ["npm", "pip", "cargo", "brew"]}
+      },
+      "side_effects": ["modifies lockfile", "may affect other packages"],
+      "requires_approval": true
+    }
+  }
+}
