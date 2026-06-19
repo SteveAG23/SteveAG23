@@ -1,0 +1,38 @@
+# Secrets — NEVER commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs (runtime, not versioned)
+logs/
+*.log
+
+# Audio (never commit voice files)
+*.ogg
+*.oga
+*.wav
+*.mp3
+*.m4a
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Whisper cache
+~/.cache/huggingface/
